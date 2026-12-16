@@ -288,13 +288,13 @@ let stripe = null;
     stripe = Stripe(cfg.publishableKey, {locale: 'es'});
     window.elements = stripe.elements({
       mode: 'payment', amount: total(), currency: MOEDA,
-      paymentMethodTypes: ['card'], // Apple Pay and Google Pay come through 'card'
+      paymentMethodTypes: ['card', 'paypal'], // Apple Pay and Google Pay come through 'card'
       fonts: [{cssSrc: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap'}],
       appearance: {theme: 'stripe', variables: {colorPrimary: '#49305F', fontFamily: 'DM Sans, sans-serif', borderRadius: '8px', colorText: '#212529'}}
     });
     const pagEl = elements.create('payment', {
       layout: {type: 'accordion', defaultCollapsed: false, radios: true, spacedAccordionItems: false, visibleAccordionItemsCount: 0},
-      paymentMethodOrder: ['apple_pay', 'google_pay', 'card'],
+      paymentMethodOrder: ['apple_pay', 'google_pay', 'paypal', 'card'],
       wallets: {applePay: 'auto', googlePay: 'auto'}
     });
     pagEl.mount('#pagamento');

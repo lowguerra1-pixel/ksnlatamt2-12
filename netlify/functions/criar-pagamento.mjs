@@ -1,5 +1,8 @@
 import Stripe from "stripe";
 
+// Métodos de pagamento do checkout (Apple Pay e Google Pay vêm pelo "card"). Têm de bater com o checkout/index.html.
+const METODOS = ["card", "paypal"];
+
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 // KSN (Kit de Regulación del Sistema Nervioso) para Espanha, em euro. Produtos ksn_es_* no Stripe.
@@ -140,7 +143,7 @@ export default async (req, context) => {
         const valido = ant.metadata?.funil === "KSN" && ant.metadata?.mercado === "es" && ant.metadata?.lead === "1" &&
           ant.currency === m && ant.status === "requires_payment_method" && !ant.last_payment_error &&
           Date.now() / 1000 - ant.created < 24 * 3600;
-        if (valido) pi = await stripe.paymentIntents.update(ant.id, campos);
+        if (valido) pi = await stripe.paymentIntents.update(ant.id, { ...campos, payment_method_types: METODOS });
       } catch (e) { pi = null; }
     }
     if (!pi) {
@@ -148,7 +151,7 @@ export default async (req, context) => {
         ...campos,
         currency: m,
         // Apple Pay and Google Pay come through "card"
-        payment_method_types: ["card"],
+        payment_method_types: METODOS,
       });
     }
 
