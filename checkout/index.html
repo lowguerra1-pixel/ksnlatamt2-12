@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit de Regulación del Sistema Nervioso — Pago</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://js.stripe.com/v3/"></script>
+<script src="/js/pixel.js"></script>
+<style>
+:root{--roxo:#49305F;--roxo-esc:#2E1D3D;--ouro:#A6810C;--creme:#F6ECDD;--fundo:#EEF3F4;--txt:#212529;--sub:#6B7280;--borda:#E3E6EA}
+*{box-sizing:border-box}
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:var(--fundo);color:var(--txt);font-size:15px}
+.topo{position:sticky;top:0;z-index:5;background:var(--creme)}
+.topo-in{max-width:840px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.topo .ic{width:40px;height:40px;border-radius:8px;border:1px solid #E4D6BF;display:grid;place-items:center;font-size:20px}
+.topo .txt{flex:1;font-size:14px}
+.timer{display:flex;gap:6px}
+.timer div{width:46px;height:46px;border:1px solid #E4D6BF;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:17px;line-height:1}
+.timer small{font-size:8px;font-weight:500;margin-top:3px;letter-spacing:.04em}
+.wrap{max-width:840px;margin:0 auto;padding:16px}
+.banner{background:#F7F0E3;border:6px solid #fff;border-radius:12px;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;overflow:hidden;margin-bottom:14px;position:relative}
+.banner .esq{padding:22px 10px 20px 26px;text-align:center}
+.banner h1{font-family:'Cinzel',serif;color:var(--roxo-esc);font-size:32px;line-height:1.08;margin:0 0 10px}
+.faixa{display:inline-block;background:var(--roxo-esc);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;padding:6px 14px;border-radius:3px;margin-bottom:14px}
+.icones{display:flex;justify-content:center;gap:16px;font-size:11px;color:var(--roxo-esc);font-weight:500}
+.icones div{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:64px;line-height:1.2}
+.icones span{font-size:22px}
+.banner .dir{position:relative;height:100%;min-height:220px}
+.banner .dir img{width:100%;height:100%;object-fit:contain;padding:10px}
+.selo{position:absolute;right:14px;bottom:14px;background:var(--roxo-esc);color:#fff;border:2px solid #C9A646;border-radius:6px;padding:6px 14px;text-align:center}
+.selo small{display:block;font-size:10px;font-weight:700;letter-spacing:.05em}
+.selo b{font-family:'Cinzel',serif;font-size:26px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:14px;align-items:start}
+.card{background:#fff;border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.prod{display:flex;align-items:center;gap:14px}
+.prod img{width:64px;height:48px;object-fit:cover;border-radius:6px;background:#F7F0E3}
+.prod b{font-size:14px;color:#3D4B5C}
+label{display:block;font-size:13px;margin:14px 0 6px;color:#374151}
+label small{color:var(--sub);font-weight:400}
+input[type=email],input[type=text],input[type=tel]{width:100%;height:48px;border:1px solid var(--borda);border-radius:8px;padding:0 14px;font:inherit;font-size:16px}
+input:focus{outline:2px solid #C7B7D6;border-color:var(--roxo)}
+.tel{display:flex;border:1px solid var(--borda);border-radius:8px;overflow:hidden}
+.tel span{display:flex;align-items:center;padding:0 12px;background:#F9FAFB;border-right:1px solid var(--borda);font-size:14px;white-space:nowrap}
+.tel input{border:0;border-radius:0}
+.oferta{border-top:1px solid var(--borda);margin-top:18px;padding-top:14px}
+.oferta .preco{font-size:24px;font-weight:700}
+.oferta small{color:var(--sub)}
+#pagamento{margin-top:6px;min-height:120px}
+.demo{border:1px dashed var(--borda);border-radius:8px;padding:14px;color:var(--sub);font-size:13px;background:#FAFAFB}
+.bump{border:2px dashed #E9C46A;border-radius:8px;margin-top:14px;overflow:hidden;background:#fff;cursor:pointer}
+.bump.on{border-style:solid;border-color:var(--ouro)}
+.bump .corpo{padding:14px 18px}
+.bump h3{margin:0 0 10px;color:var(--ouro);font-size:15px}
+.bump .linha{display:flex;gap:10px;align-items:flex-start}
+.bump img{width:58px;height:58px;border-radius:6px;object-fit:cover;flex:none}
+.bump p{margin:0;font-size:14px;line-height:1.45}
+.bump .preco{font-weight:700;margin-top:10px;font-size:15px}
+.bump .pe{background:#FFF8D6;border-top:1px dashed #E9C46A;padding:10px 18px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.bump input{width:18px;height:18px;accent-color:var(--ouro);margin:0}
+.resumo{border-top:1px solid var(--borda);margin-top:18px;padding-top:14px}
+.resumo .l{display:flex;justify-content:space-between;font-size:14px;margin:6px 0}
+.resumo .t{font-size:20px;font-weight:700;margin-top:10px}
+.btn{width:100%;height:54px;border:0;border-radius:8px;background:var(--roxo);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px}
+.btn:disabled{opacity:.6;cursor:wait}
+.erro{color:#B42318;font-size:13px;margin-top:8px;min-height:18px}
+.seguro{text-align:center;color:var(--sub);font-size:12px;margin-top:10px}
+.lado .card{padding:14px}
+.garantir{background:var(--roxo-esc);color:#fff;border-radius:12px;padding:14px;margin-bottom:14px;text-align:center}
+.garantir img{width:100%;border-radius:8px;background:#F7F0E3}
+.garantir h4{font-family:'Cinzel',serif;font-size:13px;margin:10px 0 8px;color:#E9C46A}
+.garantir ul{list-style:none;padding:0;margin:0;text-align:left;font-size:11.5px;line-height:1.4}
+.garantir li{margin:5px 0;display:flex;gap:6px}
+.garantir li:before{content:"✓";color:#E9C46A;font-weight:700}
+.dep p{font-size:13px;line-height:1.45;margin:8px 0 12px}
+.estrelas{color:#F5B400;font-size:13px;text-align:right}
+.autor{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:#3D4B5C}
+.av{width:34px;height:34px;border-radius:50%;background:#EDE5F3;color:var(--roxo);display:grid;place-items:center;font-size:12px;flex:none}
+@media (max-width:760px){
+  .grid{grid-template-columns:1fr}
+  .lado{display:grid;grid-template-columns:1fr;gap:0}
+  .topo-in{padding:8px 12px;gap:10px}
+  .topo .ic{display:none}
+  .topo .txt{font-size:13.5px;font-weight:700;line-height:1.25}
+  .timer{gap:5px}
+  .timer div{width:40px;height:40px;font-size:15px}
+  .timer div:first-child{display:none}
+  .timer small{font-size:9px}
+  .wrap{padding:12px}
+  .banner{grid-template-columns:40% 1fr;border-width:4px;margin-bottom:12px}
+  .banner .dir{order:-1;min-height:0;height:auto}
+  .banner .dir img{padding:6px;max-height:170px}
+  .banner .esq{padding:12px 12px 12px 4px;text-align:left}
+  .banner h1{font-size:19px;line-height:1.12;margin-bottom:8px}
+  .faixa{font-size:9.5px;line-height:1.35;padding:5px 8px;margin-bottom:0}
+  .icones{display:none}
+  .selo{right:6px;bottom:6px;padding:3px 9px;border-width:1.5px}
+  .selo small{font-size:8px}
+  .selo b{font-size:18px}
+  .prod{display:none}
+  body.em-oferta .prod{display:flex}
+  .card{padding:16px 14px;margin-bottom:12px}
+  label{margin:12px 0 5px}
+  .oferta{margin-top:16px;padding-top:12px}
+  .oferta .preco{font-size:22px}
+  .bump{margin-top:12px}
+  .bump .corpo{padding:12px 14px}
+  .bump h3{font-size:14px;line-height:1.3;margin-bottom:8px}
+  .bump img{width:52px;height:52px}
+  .bump p{font-size:13.5px;line-height:1.4}
+  .bump .preco{margin-top:8px;font-size:14.5px}
+  .bump .pe{padding:11px 14px}
+  .bump input{width:20px;height:20px}
+  .resumo .l{gap:12px}
+  .resumo .l span:last-child{white-space:nowrap}
+  .btn{height:56px;font-size:17px}
+  .garantir img{display:none}
+  .garantir h4{margin-top:2px}
+  .garantir ul{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="topo"><div class="topo-in">
+  <div class="ic">⏱</div><div class="txt">¡Oferta por tiempo limitado!</div>
+  <div class="timer"><div><span id="th">0</span><small>HRS</small></div><div><span id="tm">15</span><small>MIN</small></div><div><span id="ts">00</span><small>SEG</small></div></div>
+</div></div>
+
+<div class="wrap">
+  <div class="banner" id="banner">
+    <div class="esq">
+      <h1>Kit de Regulación del Sistema Nervioso</h1>
+      <div class="faixa">+120 ACTIVIDADES + 6 BONOS · ACCESO DIGITAL INMEDIATO</div>
+      <div class="icones">
+        <div><span>⚡</span>Acceso inmediato</div>
+        <div><span>🖨️</span>Imprime en casa</div>
+        <div><span>🛡️</span>Garantía de 30 días</div>
+      </div>
+    </div>
+    <div class="dir">
+      <img src="/images/bundle.webp" alt="Kit de Regulación del Sistema Nervioso — kit completo" fetchpriority="high">
+      <div class="selo"><small>SOLO</small><b id="seloPreco">19,90 €</b></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <main>
+      <div class="card prod">
+        <img src="/images/bundle.webp" alt="">
+        <b id="nomeProd">Kit de Regulación del Sistema Nervioso</b>
+      </div>
+
+      <form class="card" id="form" novalidate>
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" placeholder="Tu mejor correo" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" required>
+        <label for="nome">Nombre completo</label>
+        <input type="text" id="nome" placeholder="Tu nombre" autocomplete="name" autocapitalize="words" enterkeyhint="next" required>
+        <label for="tel" style="display:none">Móvil</label>
+        <div class="tel" style="display:none"><span>🇪🇸 +34</span><input type="tel" id="tel" placeholder="612 345 678" autocomplete="tel-national" inputmode="numeric" enterkeyhint="done"></div>
+
+        <div class="oferta">
+          <div class="preco" id="precoProd">19,90 €</div>
+          <small>Pago único · Acceso de por vida · Producto digital (PDF), no se envía nada físico</small>
+        </div>
+
+        <label>Método de pago</label>
+        <div id="pagamento"></div>
+
+        <div id="bumps"></div>
+
+        <div class="resumo">
+          <div id="linhas"></div>
+          <div class="l t"><span>Total</span><span id="total">19,90 €</span></div>
+        </div>
+
+        <button class="btn" id="btn" type="submit">Finalizar compra</button>
+        <div class="erro" id="erro" role="alert"></div>
+        <div class="seguro">🔒 Pago seguro · Procesado por Stripe</div>
+              </form>
+    </main>
+
+    <aside class="lado">
+      <div class="garantir" id="garantir">
+        <img src="/images/bundle.webp" alt="">
+        <h4>AL COMPRAR HOY</h4>
+        <ul>
+          <li>Acceso inmediato</li>
+          <li>Descarga de por vida</li>
+          <li>Material listo para imprimir</li>
+          <li>Para uso personal o con pacientes</li>
+          <li>Presencial u online</li>
+          <li>Garantía incondicional de 30 días</li>
+        </ul>
+      </div>
+      <div class="card dep"><div class="estrelas">★★★★★</div><p>Antes improvisaba las prácticas de regulación; ahora tengo protocolos listos para aplicar según cada paciente. Se nota en los resultados.</p><div class="autor"><div class="av">JR</div>Juliana R., Psicoterapeuta</div></div>
+      <div class="card dep"><div class="estrelas">★★★★★</div><p>Las cartas de grounding son mi recurso favorito para las crisis en sesión: rápidas, claras y el paciente las repite en casa.</p><div class="autor"><div class="av">PL</div>Patricia L., Terapeuta</div></div>
+      <div class="card dep"><div class="estrelas">★★★★★</div><p>Las preguntas y el genograma facilitan mucho llegar a la dinámica familiar sin forzar al consultante.</p><div class="autor"><div class="av">LR</div>Luciana R., Terapeuta Integrativa</div></div>
+      <div class="card dep"><div class="estrelas">★★★★★</div><p>Me bloqueaba al abrir una sesión. Con el guion, todo fluye con naturalidad de principio a fin.</p><div class="autor"><div class="av">CF</div>Claudia F., Terapeuta Holística</div></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+// Where front-end buyers go next.
+const DEPOIS_DO_FRONT = '/gracias/'; // sin upsell por ahora
+const OBRIGADO = '/gracias/';
+const OFERTAS = {
+  back: {id:'ksn_es_kit_back', nome:'Kit de Regulación del Sistema Nervioso', valor:990},
+};
+// /back/ envía ?back=1; las ofertas, ?oferta=up1|dw1|dw2
+const _q = new URLSearchParams(location.search);
+const OFERTA = _q.get('oferta') || (_q.get('back') === '1' ? 'back' : null);
+const EM_OFERTA = Object.prototype.hasOwnProperty.call(OFERTAS, OFERTA);
+const E_BACK = OFERTA === 'back';               // back-redirect: same as the front, at the lower price
+const MODO_UPSELL = EM_OFERTA && !E_BACK;        // only up1/dw1/dw2
+const PRINCIPAL = EM_OFERTA ? {...OFERTAS[OFERTA]} : {id:'ksn_es_kit', nome:'Kit de Regulación del Sistema Nervioso', valor:1990};
+if (MODO_UPSELL) {
+  document.getElementById('banner').style.display = 'none';
+  document.getElementById('garantir').style.display = 'none';
+  document.getElementById('bumps').style.display = 'none';
+  document.getElementById('nomeProd').textContent = PRINCIPAL.nome;
+  document.body.classList.add('em-oferta');
+  document.title = PRINCIPAL.nome + ' — Pago';
+}
+// pre-fills the form with the previous purchase — only on upsell/downsell (the front always starts empty)
+if (MODO_UPSELL) try {
+  const c = JSON.parse(localStorage.getItem('cfam_comprador') || 'null');
+  if (c) {
+    if (c.email) document.getElementById('email').value = c.email;
+    if (c.nome) document.getElementById('nome').value = c.nome;
+    if (c.tel) document.getElementById('tel').value = c.tel;
+  }
+} catch (e) {}
+const BUMPS = []; // sin order bumps por ahora
+document.getElementById('bumps').style.display = 'none';
+const sel = new Set();
+let MOEDA = 'eur';
+const fmt = c => new Intl.NumberFormat('es-ES', {style: 'currency', currency: 'EUR'}).format(c/100);
+const curto = c => fmt(c).replace(/,00(?=\s*€)/, '');
+const $ = id => document.getElementById(id);
+function queryRetorno(){ const q = new URLSearchParams(location.search); ['payment_intent','payment_intent_client_secret','redirect_status'].forEach(k => q.delete(k)); const t = q.toString(); return t ? '?' + t : ''; }
+function precoTopo(){ $('precoProd').textContent = fmt(PRINCIPAL.valor); $('seloPreco').textContent = curto(PRINCIPAL.valor); }
+precoTopo();
+
+const box = $('bumps');
+const bumpEls = [];
+if (!MODO_UPSELL) BUMPS.forEach(b => {
+  const el = document.createElement('div');
+  el.className = 'bump';
+  el.innerHTML = `<div class="corpo"><h3>${b.nome}</h3><div class="linha"><img src="${b.img}" alt=""><p>${b.desc}</p></div><div class="preco"></div></div><label class="pe" style="margin:0;color:inherit;font-size:14px"><input type="checkbox"> ¡Sí, también lo quiero!</label>`;
+  const cb = el.querySelector('input');
+  el.addEventListener('click', e => { if (e.target.closest('label')) return; cb.checked = !cb.checked; atualizar(b.id, cb.checked, el); });
+  cb.addEventListener('change', () => atualizar(b.id, cb.checked, el));
+  box.appendChild(el);
+  bumpEls.push([b, el]);
+});
+function atualizar(id, on, el){ on ? sel.add(id) : sel.delete(id); el.classList.toggle('on', on); render(); }
+function total(){ return PRINCIPAL.valor + BUMPS.filter(b => sel.has(b.id)).reduce((s,b) => s + b.valor, 0); }
+function render(){
+  bumpEls.forEach(([b, el]) => { el.querySelector('.preco').textContent = '+ ' + fmt(b.valor); });
+  const itens = [PRINCIPAL, ...BUMPS.filter(b => sel.has(b.id))];
+  $('linhas').innerHTML = itens.map(i => `<div class="l"><span>${i.nome}</span><span>${fmt(i.valor)}</span></div>`).join('');
+  $('total').textContent = fmt(total());
+  if (window.elements) elements.update({amount: total()});
+}
+render();
+
+let fim = Date.now() + 15*60*1000;
+setInterval(() => { let r = Math.max(0, fim - Date.now()); if (!r) fim = Date.now() + 15*60*1000;
+  $('th').textContent = Math.floor(r/3600000); $('tm').textContent = String(Math.floor(r/60000)%60).padStart(2,'0'); $('ts').textContent = String(Math.floor(r/1000)%60).padStart(2,'0'); }, 1000);
+
+let stripe = null;
+(async () => {
+  try {
+    const r = await fetch('/api/pagamento');
+    if (!r.ok) throw 0;
+    const cfg = await r.json();
+    if (cfg.moeda) MOEDA = cfg.moeda;
+    if (cfg.produtos) {
+      if (cfg.produtos[PRINCIPAL.id]) PRINCIPAL.valor = cfg.produtos[PRINCIPAL.id].valor;
+      BUMPS.forEach(b => { if (cfg.produtos[b.id]) b.valor = cfg.produtos[b.id].valor; });
+    }
+    precoTopo(); render();
+    if (window.fbq) fbq('track', 'InitiateCheckout', {value: PRINCIPAL.valor/100, currency: MOEDA.toUpperCase(), content_name: PRINCIPAL.nome});
+    stripe = Stripe(cfg.publishableKey, {locale: 'es'});
+    window.elements = stripe.elements({
+      mode: 'payment', amount: total(), currency: MOEDA,
+      paymentMethodTypes: ['card'], // Apple Pay and Google Pay come through 'card'
+      fonts: [{cssSrc: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap'}],
+      appearance: {theme: 'stripe', variables: {colorPrimary: '#49305F', fontFamily: 'DM Sans, sans-serif', borderRadius: '8px', colorText: '#212529'}}
+    });
+    const pagEl = elements.create('payment', {
+      layout: {type: 'accordion', defaultCollapsed: false, radios: true, spacedAccordionItems: false, visibleAccordionItemsCount: 0},
+      paymentMethodOrder: ['apple_pay', 'google_pay', 'card'],
+      wallets: {applePay: 'auto', googlePay: 'auto'}
+    });
+    pagEl.mount('#pagamento');
+  } catch (e) {
+    $('pagamento').innerHTML = '<div class="demo">💳 Tarjeta · Apple Pay · Google Pay<br>Vista previa: aquí aparece el formulario de pago seguro de Stripe.</div>';
+  }
+})();
+
+// Browser data for the Conversions API (the app sends the Purchase server-side with it):
+// fbp and fbc (the Meta pixel cookies; created in the same format if missing, fbc from the ad's fbclid)
+// and a fixed visitor ID. The server rewrites them as first-party cookies.
+function lerCookie(k){ const m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
+function gravarCookie(k, v, dias){ document.cookie = k + '=' + v + '; Max-Age=' + dias*86400 + '; Path=/; SameSite=Lax; Secure'; }
+const NAV = (() => {
+  const agora = Date.now();
+  let vid = lerCookie('_cfam_vid');
+  if (!/^[a-z0-9-]{8,64}$/i.test(vid)) { vid = (crypto.randomUUID ? crypto.randomUUID() : agora.toString(36) + Math.random().toString(36).slice(2)); gravarCookie('_cfam_vid', vid, 365); }
+  let fbp = lerCookie('_fbp');
+  if (!/^fb\.\d\.\d+\.\d+$/.test(fbp)) { fbp = 'fb.1.' + agora + '.' + Math.floor(1e9 + Math.random() * 9e9); gravarCookie('_fbp', fbp, 90); }
+  let fbc = lerCookie('_fbc');
+  let fbclid = new URLSearchParams(location.search).get('fbclid');
+  if (!fbclid) try { fbclid = new URLSearchParams(new URL(document.referrer).search).get('fbclid'); } catch (e) {}
+  if (fbclid && !fbc.endsWith('.' + fbclid)) { fbc = 'fb.1.' + agora + '.' + fbclid; gravarCookie('_fbc', fbc, 90); }
+  return {fbp, fbc, vid, url: location.href};
+})();
+
+// móvil español: 9 cifras que empiezan por 6 o 7 (acepta +34 / 0034 delante) → "+34XXXXXXXXX"; si no, vacío
+function telInt(v){ let d = String(v||'').replace(/\D/g,'').replace(/^00/,''); if (d.length === 11 && d.startsWith('34')) d = d.slice(2); return /^[67]\d{8}$/.test(d) ? '+34' + d : ''; }
+// Lead capture: as soon as there is a valid e-mail, stores the details in a pending Stripe payment
+// (nothing is charged), so recovery can reach the person if they leave. Front and back-redirect only.
+let leadPI = null, leadChave = '', leadFila = Promise.resolve(), tentouPagar = false;
+function capturarLead(){
+  if (MODO_UPSELL || !stripe || tentouPagar) return leadFila;
+  const email = $('email').value.trim().toLowerCase(), nome = $('nome').value.trim(), tel = telInt($('tel').value);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return leadFila;
+  const chave = [email, nome, tel].join('|');
+  if (chave === leadChave) return leadFila;
+  leadChave = chave;
+  leadFila = leadFila.then(async () => {
+    try {
+      const r = await fetch('/api/pagamento', {method: 'POST', headers: {'Content-Type': 'application/json'}, keepalive: true,
+        body: JSON.stringify({...NAV, moeda: MOEDA, lead: true, pi: leadPI || undefined, email, nome, telefone: tel, bumps: [...sel], oferta: E_BACK ? 'back' : undefined, utm: location.search.slice(1)})});
+      const d = await r.json();
+      if (r.ok && d.pi) leadPI = d.pi;
+    } catch (e) {}
+  });
+  return leadFila;
+}
+['email', 'nome', 'tel'].forEach(id => $(id).addEventListener('change', capturarLead));
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') capturarLead(); });
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('erro').textContent = '';
+  const email = $('email').value.trim(), nome = $('nome').value.trim(), tel = telInt($('tel').value);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('erro').textContent = 'Escribe un correo electrónico válido.'; $('email').focus(); return; }
+  if (nome.length < 2) { $('erro').textContent = 'Escribe tu nombre.'; $('nome').focus(); return; }
+  if (!stripe) { $('erro').textContent = 'Vista previa: los pagos aún no están conectados.'; return; }
+  const btn = $('btn'); btn.disabled = true; btn.textContent = 'Procesando…';
+  try {
+    const {error: errSubmit} = await elements.submit();
+    if (errSubmit) throw errSubmit;
+    if (window.fbq) fbq('track', 'AddPaymentInfo', {value: total()/100, currency: MOEDA.toUpperCase()});
+    await leadFila.catch(() => {});
+    tentouPagar = true; const piLead = leadPI; leadPI = null;
+    const r = await fetch('/api/pagamento', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({...NAV, moeda: MOEDA, pi: piLead || undefined, email, nome, telefone: tel, bumps: MODO_UPSELL ? [] : [...sel], oferta: EM_OFERTA ? OFERTA : undefined, utm: location.search.slice(1)})});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.erro);
+    try { localStorage.setItem('cfam_comprador', JSON.stringify({email, nome, tel})); } catch (e) {}
+    const {error} = await stripe.confirmPayment({
+      elements, clientSecret: d.clientSecret,
+      confirmParams: {return_url: location.origin + (MODO_UPSELL ? OBRIGADO : DEPOIS_DO_FRONT) + queryRetorno(),
+        payment_method_data: {billing_details: {name: nome, email, phone: tel || undefined}}}
+    });
+    if (error) throw error;
+  } catch (err) {
+    $('erro').textContent = err.message || 'No hemos podido completar el pago. Inténtalo de nuevo.';
+    btn.disabled = false; btn.textContent = 'Finalizar compra';
+  }
+});
+</script>
+</body>
+</html>

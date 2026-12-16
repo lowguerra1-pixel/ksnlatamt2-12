@@ -1,0 +1,211 @@
+/* ===========================================================
+   Baraja de Constelación Familiar — España
+   Estilos compartidos · mobile-first · 100% estático
+   =========================================================== */
+:root{
+  --plum-900:#241036;
+  --plum-800:#331a4d;
+  --plum-700:#452560;
+  --plum-500:#6b3fa0;
+  --cream:#fbf6ee;
+  --cream-2:#f3ead9;
+  --ink:#2b2340;
+  --ink-soft:#5a5270;
+  --gold:#c79a3e;
+  --gold-soft:#e9cf86;
+  --cta:#1aa05a;
+  --cta-dark:#15854a;
+  --line:#e7ddcb;
+  --shadow:0 10px 30px rgba(36,16,54,.12);
+  --radius:16px;
+  --maxw:720px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.55;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px}
+.center{text-align:center}
+
+/* ---------- Barra superior ---------- */
+.topbar{
+  background:var(--plum-900);color:#fff;font-size:13.5px;font-weight:600;
+  letter-spacing:.2px;text-align:center;padding:9px 12px;
+}
+.topbar b{color:var(--gold-soft)}
+
+/* ---------- Encabezado ---------- */
+.masthead{display:flex;align-items:center;gap:10px;justify-content:center;padding:16px 0}
+.masthead img{width:44px;height:44px;border-radius:10px}
+.masthead span{font-weight:800;color:var(--plum-700);font-size:16px;letter-spacing:.3px}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:radial-gradient(130% 100% at 50% 0%,var(--plum-700) 0%,var(--plum-900) 70%);
+  color:#fff;text-align:center;padding:30px 0 36px;
+}
+.hero .wrap{max-width:760px}
+.eyebrow{
+  display:inline-block;background:rgba(231,207,134,.14);color:var(--gold-soft);
+  border:1px solid rgba(231,207,134,.35);border-radius:999px;
+  padding:6px 14px;font-size:12.5px;font-weight:700;letter-spacing:.6px;
+  text-transform:uppercase;margin-bottom:16px;
+}
+.hero h1{font-size:28px;line-height:1.2;font-weight:800;margin-bottom:14px}
+.hero h1 .hl{color:var(--gold-soft)}
+.hero p.sub{font-size:16.5px;color:#e9e2f2;max-width:620px;margin:0 auto 20px}
+.hero-img{border-radius:var(--radius);box-shadow:var(--shadow);margin:6px auto 22px;overflow:hidden;background:#fff}
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 4px}
+.badge{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:#fff;
+}
+.badge b{color:var(--gold-soft)}
+
+/* ---------- Secciones ---------- */
+section{padding:40px 0}
+section.alt{background:var(--cream-2)}
+section.dark{background:var(--plum-800);color:#fff}
+section.dark .lead,section.dark h2{color:#fff}
+h2{font-size:24px;line-height:1.25;font-weight:800;color:var(--plum-700);text-align:center;margin-bottom:10px}
+section.dark h2{color:#fff}
+h2 .hl{color:var(--gold)}
+.lead{font-size:16.5px;color:var(--ink-soft);text-align:center;max-width:620px;margin:0 auto 26px}
+section.dark .lead{color:#ded6ef}
+
+/* ---------- Mecanismo ---------- */
+.mech{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:24px 22px;margin-top:8px;
+}
+.mech p{margin-bottom:12px}
+.mech strong{color:var(--plum-700)}
+
+/* ---------- Lista de beneficios ---------- */
+.benefits{list-style:none;display:grid;gap:14px;margin-top:8px}
+.benefits li{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 16px 16px 50px;
+  position:relative;box-shadow:0 4px 14px rgba(36,16,54,.06);font-size:16px;
+}
+.benefits li::before{
+  content:"✓";position:absolute;left:14px;top:15px;width:24px;height:24px;line-height:24px;
+  text-align:center;border-radius:50%;background:var(--cta);color:#fff;font-weight:800;font-size:14px;
+}
+
+/* ---------- Entregables (lo que recibes) ---------- */
+.items{display:grid;gap:18px;margin-top:10px}
+.item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+}
+.item .thumb{background:var(--plum-900)}
+.item .body{padding:16px 18px}
+.item .tag{
+  display:inline-block;background:var(--cream-2);color:var(--plum-700);
+  font-size:12px;font-weight:700;border-radius:6px;padding:3px 9px;margin-bottom:8px;
+}
+.item h3{font-size:18px;color:var(--plum-700);margin-bottom:6px;font-weight:800}
+.item h3 .val{
+  float:right;color:var(--ink-soft);font-weight:700;font-size:14px;
+  text-decoration:line-through;text-decoration-color:#c9bfe0;
+}
+.item p{font-size:15px;color:var(--ink-soft)}
+
+/* ---------- Bonos ---------- */
+.bonus-head{
+  text-align:center;margin:6px auto 20px;max-width:560px;
+}
+.bonus-head .pill{
+  display:inline-block;background:var(--gold);color:#3a2a06;font-weight:800;
+  border-radius:999px;padding:7px 18px;font-size:13px;letter-spacing:.6px;text-transform:uppercase;
+}
+
+/* ---------- Recuadro de valor / precio ---------- */
+.offerbox{
+  background:#fff;border:2px solid var(--gold);border-radius:20px;
+  box-shadow:var(--shadow);padding:26px 22px;text-align:center;max-width:560px;margin:0 auto;
+}
+.offerbox .incl{list-style:none;text-align:left;display:grid;gap:7px;margin:4px 0 18px}
+.offerbox .incl li{font-size:15px;padding-left:26px;position:relative;color:var(--ink)}
+.offerbox .incl li::before{content:"✓";position:absolute;left:0;color:var(--cta);font-weight:800}
+.anchor{color:var(--ink-soft);font-size:16px}
+.anchor s{color:#b1a6c9}
+.price{font-size:54px;font-weight:900;color:var(--plum-700);line-height:1;margin:6px 0 2px}
+.price small{font-size:22px;vertical-align:super;font-weight:800}
+.price-note{font-size:14px;color:var(--ink-soft);margin-bottom:18px}
+
+/* ---------- CTA ---------- */
+.cta{
+  display:block;width:100%;max-width:460px;margin:14px auto 8px;
+  background:var(--cta);color:#fff;text-decoration:none;text-align:center;
+  font-size:19px;font-weight:800;letter-spacing:.3px;padding:18px 20px;border-radius:14px;
+  box-shadow:0 10px 24px rgba(26,160,90,.35);border:none;cursor:pointer;
+  animation:pulse 2.2s infinite;transition:transform .12s ease,background .12s ease;
+}
+.cta:hover{background:var(--cta-dark)}
+.cta:active{transform:scale(.98)}
+.cta.sec{background:var(--plum-700);box-shadow:0 10px 24px rgba(69,37,96,.3);animation:none}
+.cta.sec:hover{background:var(--plum-800)}
+.cta-mini{font-size:13.5px;color:var(--ink-soft);text-align:center;margin-top:4px}
+section.dark .cta-mini{color:#cfc5e6}
+@keyframes pulse{0%{box-shadow:0 10px 24px rgba(26,160,90,.35)}50%{box-shadow:0 10px 30px rgba(26,160,90,.55)}100%{box-shadow:0 10px 24px rgba(26,160,90,.35)}}
+
+/* ---------- Testimonios ---------- */
+.tcards{display:grid;gap:14px;margin-top:8px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 4px 14px rgba(36,16,54,.06)}
+.tcard .stars{color:var(--gold);font-size:15px;letter-spacing:2px;margin-bottom:8px}
+.tcard p{font-size:15.5px;color:var(--ink);margin-bottom:10px}
+.tcard .who{font-size:13.5px;color:var(--ink-soft);font-weight:700}
+
+/* ---------- Garantía ---------- */
+.guarantee{display:flex;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);max-width:600px;margin:0 auto}
+.guarantee img{width:110px;height:110px;flex:0 0 auto}
+.guarantee h3{color:var(--plum-700);font-size:19px;margin-bottom:6px}
+.guarantee p{font-size:15px;color:var(--ink-soft)}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:620px;margin:0 auto}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.faq summary{cursor:pointer;list-style:none;padding:16px 44px 16px 16px;font-weight:700;color:var(--plum-700);position:relative;font-size:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:16px;top:14px;font-size:22px;color:var(--gold);font-weight:700}
+.faq details[open] summary::after{content:"–"}
+.faq .ans{padding:0 16px 16px;color:var(--ink-soft);font-size:15px}
+
+/* ---------- Pie ---------- */
+footer{background:var(--plum-900);color:#cdbfe0;font-size:13px;padding:30px 0 40px;text-align:center}
+footer a{color:var(--gold-soft);text-decoration:none}
+footer .legal{max-width:600px;margin:0 auto 14px;line-height:1.6;color:#a99cc4}
+footer .sep{height:1px;background:rgba(255,255,255,.12);margin:16px auto;max-width:400px}
+
+/* ---------- Funil (up/dw) ---------- */
+.step{background:var(--plum-900);color:#fff;text-align:center;padding:14px 0}
+.step .bar{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
+.step .bar i{width:36px;height:6px;border-radius:3px;background:rgba(255,255,255,.2)}
+.step .bar i.on{background:var(--gold)}
+.step .lab{font-size:12.5px;letter-spacing:1px;text-transform:uppercase;color:var(--gold-soft);font-weight:700}
+.funnel-hero{background:radial-gradient(130% 100% at 50% 0%,var(--plum-700) 0%,var(--plum-900) 70%);color:#fff;text-align:center;padding:28px 0 34px}
+.funnel-hero h1{font-size:26px;font-weight:800;margin-bottom:12px;line-height:1.22}
+.funnel-hero h1 .hl{color:var(--gold-soft)}
+.funnel-hero p{color:#e9e2f2;max-width:560px;margin:0 auto 6px;font-size:16px}
+.nobtn{display:inline-block;margin:14px auto 0;color:var(--ink-soft);font-size:14px;text-decoration:underline;cursor:pointer}
+section.dark .nobtn{color:#cfc5e6}
+
+/* ---------- Responsivo ---------- */
+@media(min-width:600px){
+  body{font-size:18px}
+  .hero h1{font-size:34px}
+  h2{font-size:28px}
+  .funnel-hero h1{font-size:32px}
+  .price{font-size:62px}
+}
+.spacer{height:10px}
